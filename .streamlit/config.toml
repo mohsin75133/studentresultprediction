@@ -1,0 +1,18 @@
+[client]
+toolbarMode = "minimal"      # hide the Deploy button and developer menu
+
+[server]
+showEmailPrompt = false      # do not ask for an email in the terminal
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"                 # indigo: sliders and highlights
+backgroundColor = "#F1F5F9"              # light gray-blue page
+secondaryBackgroundColor = "#F8FAFC"     # dropdown background
+textColor = "#1E293B"                    # dark slate text
+borderColor = "#94A3B8"
+showWidgetBorder = true
+baseFontSize = 18                        # larger text for a projector

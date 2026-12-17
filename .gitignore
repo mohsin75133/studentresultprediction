@@ -1,0 +1,14 @@
+# Python environment and temporary files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+~$*
+
+# Old versions, kept only on our own computer
+old_version/
+app_backup.py
+
+# Only the dataset used by this project is uploaded. The old OULAD files are too large for GitHub.
+data/*
+!data/IUBAT_Student_Performance_Dataset.csv

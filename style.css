@@ -1,0 +1,169 @@
+/* Look of the Student Result Predictor page.
+   Colors that Streamlit controls itself (sliders, dropdown) are in .streamlit/config.toml. */
+
+/* ---------- Page ---------- */
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {
+    display: none;
+}
+[data-testid="stMainBlockContainer"] {
+    max-width: 1140px;
+    padding: 1.5rem 1.25rem 1.5rem;
+}
+.icon {                                  /* icon font that comes with Streamlit, so it works offline */
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    line-height: 1;
+    white-space: nowrap;
+    font-feature-settings: "liga";
+}
+
+/* ---------- Header banner ---------- */
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem 1.75rem;
+    border-radius: 1rem;
+    color: white;
+    background: linear-gradient(100deg, #4F46E5, #7C3AED);
+}
+.banner .icon { font-size: 3.6rem; }
+.banner-title { font-size: 2.2rem; font-weight: 700; line-height: 1.15; }
+.banner-subtitle { font-size: 1.15rem; line-height: 1.4; margin-top: 0.2rem; }
+
+/* ---------- White cards: the form and the chart ---------- */
+[data-testid="stForm"], .st-key-chart_card {
+    background: white;
+    border: none;
+    border-radius: 1rem;
+    padding: 1.4rem 1.75rem 1.6rem;
+    box-shadow: 0 4px 18px rgba(30, 41, 59, 0.10);
+}
+[data-testid="stWidgetLabel"] p {
+    display: flex;                       /* icon and text on one line, centered */
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #1E293B;
+}
+[data-testid="stWidgetLabel"] p span[role="img"] {          /* the small icon before each label */
+    color: #4F46E5;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* Sliders: thicker line and larger handle, so they are visible on a projector */
+[data-testid="stSlider"] [role="group"] { margin-top: 1.15rem; }
+[data-testid="stSlider"] [role="group"] > div > div:nth-child(1) {          /* the line */
+    height: 0.55rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1px #94A3B8;
+}
+[data-testid="stSlider"] [role="group"] > div > div:nth-child(2) { box-shadow: 0 0 0 5px #4F46E5; }          /* the handle */
+[data-testid="stSlider"] [role="group"] > div > div:nth-child(2):focus-within { box-shadow: 0 0 0 5px #4F46E5, 0 0 0 10px #C7D2FE; }
+[data-testid="stSliderThumbValue"] { font-size: 1.2rem; font-weight: 700; margin-top: -0.2rem; }
+
+/* Dropdown */
+[data-testid="stSelectbox"] [role="group"] { min-height: 2.9rem; }
+[data-testid="stSelectbox"] input, [role="option"] { font-size: 1.15rem; font-weight: 600; }
+
+/* ---------- Button ---------- */
+[data-testid="stFormSubmitButton"] button {
+    min-height: 3.4rem;
+    border: none;
+    border-radius: 0.75rem;
+    color: white;
+    background: linear-gradient(100deg, #4F46E5, #7C3AED);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+[data-testid="stFormSubmitButton"] button p { font-size: 1.25rem; font-weight: 700; }
+[data-testid="stFormSubmitButton"] button:hover {
+    color: white;
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.40);
+}
+[data-testid="stFormSubmitButton"] button:focus-visible { outline: 3px solid #1E293B; outline-offset: 3px; }
+
+/* ---------- Result card ---------- */
+.result {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 6px 22px rgba(30, 41, 59, 0.18);
+    animation: appear 0.35s ease-out;
+    scroll-margin-top: 1rem;
+}
+.result .icon { font-size: 5rem; }
+.result-category { font-size: 3.4rem; font-weight: 800; line-height: 1.05; }
+.result-range { font-size: 1.4rem; font-weight: 600; margin-top: 0.3rem; }
+.result-confidence { margin-left: auto; text-align: right; font-size: 1.15rem; line-height: 1.35; }
+.result-percent { font-size: 2.9rem; font-weight: 800; line-height: 1.05; }
+@keyframes appear { from { opacity: 0; transform: scale(0.97); } }
+
+/* ---------- The 5 model cards ---------- */
+.models {
+    padding-top: 0.6rem;                 /* room for the "Best model" tag */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0.9rem;
+}
+.model {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.1rem;
+    border-radius: 0.9rem;
+    border: 3px solid transparent;
+    background: white;
+    box-shadow: 0 4px 18px rgba(30, 41, 59, 0.10);
+}
+.model.best { border-color: #4F46E5; background: #EEF2FF; }
+.model-name { font-size: 1.12rem; font-weight: 700; line-height: 1.25; min-height: 2.5em; }          /* 2 lines, so all cards line up */
+.model-best {                            /* tag on the top edge of the best card */
+    position: absolute;
+    top: -0.95rem;
+    left: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.1rem 0.7rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    color: white;
+    background: #4F46E5;
+}
+.badge { align-self: flex-start; padding: 0.2rem 0.8rem; border-radius: 2rem; font-size: 1.08rem; font-weight: 700; }
+.bottom { margin-top: auto; }
+.bar { height: 0.75rem; border-radius: 1rem; background: #CBD5E1; overflow: hidden; }
+.bar div { height: 100%; border-radius: 1rem; }
+.bar-label { margin-top: 0.35rem; font-size: 1.05rem; font-weight: 600; }
+
+/* ---------- Footer ---------- */
+.page-footer { text-align: center; font-size: 0.95rem; color: #475569; padding-top: 0.5rem; }
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding: 0.75rem 0.75rem 1rem; }
+    .banner { gap: 0.9rem; padding: 1.1rem; }
+    .banner .icon { font-size: 2.6rem; }
+    .banner-title { font-size: 1.5rem; }
+    .banner-subtitle { font-size: 1rem; }
+    [data-testid="stForm"], .st-key-chart_card { padding: 1.1rem; }
+    .result { flex-wrap: wrap; gap: 0.9rem; padding: 1.25rem; }
+    .result .icon { font-size: 3.4rem; }
+    .result-category { font-size: 2.4rem; }
+    .result-range { font-size: 1.15rem; }
+    .result-confidence { margin-left: 0; width: 100%; text-align: left; }
+    .models { grid-template-columns: 1fr; }
+    .model-name { min-height: 0; }
+    [data-testid="stForm"] [data-testid="stHorizontalBlock"] { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .result { animation: none; }
+    [data-testid="stFormSubmitButton"] button { transition: none; }
+}

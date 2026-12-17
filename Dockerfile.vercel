@@ -1,0 +1,18 @@
+# Runs the website as a container, for example on Vercel. It loads the saved models and never trains.
+FROM python:3.11-slim
+WORKDIR /app
+
+COPY requirements-web.txt .
+RUN pip install --no-cache-dir -r requirements-web.txt
+
+COPY server.py app.py style.css ./
+COPY .streamlit .streamlit
+COPY models models
+COPY results/comparison.csv results/comparison.csv
+
+# The host chooses the port. Vercel uses 80 by default.
+ENV PORT=80
+
+# The last two settings let the page connect from its public web address.
+# They are safe here: the site has no login, no uploads and stores nothing.
+CMD ["sh", "-c", "exec streamlit run server.py --server.address=0.0.0.0 --server.port=${PORT} --server.headless=true --server.fileWatcherType=none --server.enableCORS=false --server.enableXsrfProtection=false"]

@@ -48,6 +48,7 @@ It opens at http://localhost:8501. The trained models are included, so no traini
 | `train.ipynb` | Cleaning, training and testing, with a simple explanation of each step |
 | `app.py`, `style.css`, `.streamlit/` | The website and its design |
 | `models/` | The 5 trained models |
+| `Dockerfile.vercel`, `server.py`, `requirements-web.txt`, `vercel.json` | Only for putting the website online with Vercel |
 | `results/` | Comparison table, charts and confusion matrices |
 | `data/` | The dataset |
 

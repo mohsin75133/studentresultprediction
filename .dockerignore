@@ -1,0 +1,6 @@
+.venv
+.git
+data
+old_version
+*.ipynb
+*.pptx
